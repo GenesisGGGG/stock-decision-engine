@@ -51,7 +51,7 @@ type Data = {
   }
 }
 
-const TICKERS = ["MSFT", "UNH", "NOC", "SOFI", "ACHR", "AAPL"]
+const TICKERS = ["MSFT", "UNH", "NOC", "SOFI", "ACHR", "AAPL", "GOOGL", "BAC", "AVGO"]
 
 const C = {
   bg: "#090b0f",
