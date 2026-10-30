@@ -1,0 +1,219 @@
+{
+  "ticker": "AMZN",
+  "name": "Amazon.com, Inc.",
+  "price": 243.79,
+  "currency": "$",
+  "asof": "2026-10-30T21:25:08",
+  "archetype": "compounder",
+  "g_base": 0.15,
+  "master": {
+    "fv": 266.22,
+    "upside": 0.092,
+    "status": "ok",
+    "coverage": 0.6,
+    "dispersion": {
+      "min": 114.27,
+      "max": 290.58,
+      "ratio": 2.54,
+      "level": "HIGH"
+    },
+    "dispersion_blend": {
+      "min": 211.18,
+      "max": 290.58,
+      "ratio": 1.38,
+      "level": "LOW"
+    },
+    "trimmed_models": [
+      "peg"
+    ]
+  },
+  "models": [
+    {
+      "key": "dcf",
+      "name": "DCF (FCFF)",
+      "role": "blend",
+      "fv": null,
+      "valid": false,
+      "weight": 0.0,
+      "raw_weight": 0.4,
+      "rating": 7.5,
+      "note": "FCFF margin <= 0 - gate",
+      "trimmed": false
+    },
+    {
+      "key": "revdcf",
+      "name": "Reverse DCF (diagnostic)",
+      "role": "diagnostic",
+      "fv": null,
+      "valid": false,
+      "weight": 0.0,
+      "raw_weight": 0.0,
+      "rating": 7,
+      "note": "not computable (FCFF margin <= 0 - gate)",
+      "trimmed": false,
+      "implied_g": null
+    },
+    {
+      "key": "pe",
+      "name": "P/E (trailing)",
+      "role": "blend",
+      "fv": 290.58,
+      "valid": true,
+      "weight": 0.5,
+      "raw_weight": 0.25,
+      "rating": 6,
+      "note": "normalized LTM EPS 6.35 x 45.8x (median trailing P/E, 4 FY)",
+      "trimmed": false
+    },
+    {
+      "key": "peg",
+      "name": "PEG",
+      "role": "blend",
+      "fv": 114.27,
+      "valid": true,
+      "weight": 0.0,
+      "raw_weight": 0.1,
+      "rating": 6,
+      "note": "fair P/E = 1.2 x 15 = 18.0x on normalized EPS",
+      "trimmed": true
+    },
+    {
+      "key": "evebitda",
+      "name": "EV/EBITDA",
+      "role": "blend",
+      "fv": 249.53,
+      "valid": true,
+      "weight": 0.4,
+      "raw_weight": 0.2,
+      "rating": 7,
+      "note": "16.8x LTM EBITDA (median, 4 FY, period net debt)",
+      "trimmed": false
+    },
+    {
+      "key": "ps",
+      "name": "P/S",
+      "role": "blend",
+      "fv": 211.18,
+      "valid": true,
+      "weight": 0.1,
+      "raw_weight": 0.05,
+      "rating": 6,
+      "note": "3.10x LTM revenue (median, 4 FY)",
+      "trimmed": false
+    },
+    {
+      "key": "pb",
+      "name": "P/B",
+      "role": "blend",
+      "fv": 280.48,
+      "valid": true,
+      "weight": 0.0,
+      "raw_weight": 0.0,
+      "rating": null,
+      "note": "6.92x BVPS 40.53 (median, 4 FY)",
+      "trimmed": false
+    },
+    {
+      "key": "ri",
+      "name": "Residual Income",
+      "role": "blend",
+      "fv": 72.22,
+      "valid": true,
+      "weight": 0.0,
+      "raw_weight": 0.0,
+      "rating": 2,
+      "note": "ROE 24.3% fades to COE 10.9% over 10y; BVPS 40.53, payout 0%",
+      "trimmed": false
+    }
+  ],
+  "scenarios": {
+    "bear": {
+      "master_fv": 259.2,
+      "g_used": 0.1,
+      "beta_used": 1.456,
+      "moved_by": [
+        "peg"
+      ]
+    },
+    "bull": {
+      "master_fv": 273.23,
+      "g_used": 0.2,
+      "beta_used": 1.156,
+      "moved_by": [
+        "peg"
+      ]
+    }
+  },
+  "diagnostics": {
+    "implied_g": null,
+    "implied_g_note": "not computable (FCFF margin <= 0 - gate)",
+    "g_base": 0.15,
+    "trailing_rev_cagr": 0.1173,
+    "cash_runway_years": 57.88,
+    "analyst_eps_growth_1y": 0.6461
+  },
+  "target_12m": {
+    "eps_fwd": 10.45,
+    "pe_current": 38.4,
+    "pe_target": 45.77,
+    "pe_source": "median trailing",
+    "fv_hold": 401.31,
+    "fv_revert": 478.33,
+    "upside_hold": 0.65,
+    "upside_revert": 0.96,
+    "note": "hold = forward EPS x today's trailing P/E (EPS-growth bet only); revert = forward EPS x target multiple (adds a re-rating bet)"
+  },
+  "dcf_curve": null,
+  "inputs": {
+    "rf": 0.049310002326965335,
+    "erp": 0.046,
+    "beta_raw": 1.456,
+    "beta_adj": 1.30552,
+    "cost_of_equity": 0.10936392232696533,
+    "wacc": 0.10541392506911115,
+    "tax": 0.18957850733551668,
+    "cost_of_debt": 0.02127248601709861,
+    "shares_diluted": 10903000000.0,
+    "debt_gross": 209888000000.0,
+    "leases_excluded": 90814000000.0,
+    "debt_used": 119074000000.0,
+    "cash": 143089000000.0,
+    "cash_excess": 143089000000.0,
+    "rev_ltm": 742776000000.0,
+    "ebitda_ltm": 160220000000.0,
+    "ebitda_basis": "NormalizedEBITDA",
+    "earnings_ltm": 69215159087.9072,
+    "earnings_basis": "normalized",
+    "eps_ltm": 6.348267365670659,
+    "ocf_ltm": 148531000000.0,
+    "capex_ltm": 151003000000.0,
+    "sbc_ltm": 19810000000.0,
+    "interest_ltm": 2533000000.0,
+    "fcff_ltm": -20229202359.080864,
+    "fcff_margin_start": -0.027234593415889668,
+    "fcff_margin_norm": 0.002446328760540811,
+    "roe": 0.24284650185014062,
+    "bvps": 40.5314133724663,
+    "payout": 0.0,
+    "hist_years": 4,
+    "hist_multiples": {
+      "pe": {
+        "median": 45.77239952587284,
+        "n": 4
+      },
+      "ps": {
+        "median": 3.099803238290388,
+        "n": 4
+      },
+      "evebitda": {
+        "median": 16.830823745428507,
+        "n": 4
+      },
+      "pb": {
+        "median": 6.920170942905154,
+        "n": 4
+      }
+    }
+  },
+  "warnings": []
+}
