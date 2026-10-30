@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
-const VALUATION_TICKERS = ["AAPL", "MSFT", "UNH", "NOC", "SOFI", "ACHR"]
+const VALUATION_TICKERS = ["AAPL", "MSFT", "GOOGL", "UNH", "NOC", "SOFI", "ACHR"]
 
 export default function Home() {
   return (
